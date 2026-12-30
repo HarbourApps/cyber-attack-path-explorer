@@ -1,0 +1,2513 @@
+/* ── Screen layouts. Each one is built to fit a single desktop viewport. ──── */
+
+/* ── 1. Intro ────────────────────────────────────────────────────────────── */
+
+/*
+ * Two columns: the scenario on the left, the person it happens to on the right.
+ * The photograph is not in a card — it fades into the page on its left edge so
+ * the composition reads as one scene rather than a picture pasted onto a page.
+ */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(calc(var(--sp-3) * 1.5), 3.3vw, calc(var(--sp-6) * 1.5));
+  justify-content: center;
+  min-height: min-content;
+}
+
+.intro__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--sp-3), 2.4vh, var(--sp-5));
+  min-width: 0;
+}
+
+.intro__hero {
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.intro__hero-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(260px, 58vh, 540px);
+  margin-left: auto;
+  object-fit: cover;
+  /* Dissolves into the page background rather than ending on a hard edge. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 100%);
+}
+
+.intro__meta {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  margin-top: var(--sp-2);
+  letter-spacing: 0.02em;
+}
+
+/*
+ * The path has a narrower column to live in here than it does mid-journey, and
+ * that column stops growing once the page hits its maximum width. The ceiling
+ * keeps five nodes inside it at any window size, so the path never ends up
+ * with a scrollbar of its own.
+ */
+.intro__path .path--compact {
+  --node-w: clamp(58px, 6vw, 80px);
+  --tile: clamp(34px, 4.6vh, 44px);
+}
+
+.intro__path .path--compact .node__label {
+  font-size: 12px;
+}
+
+.intro__title {
+  font-size: clamp(1.9rem, 4.2vh, 2.9rem);
+  background: linear-gradient(120deg, var(--navy-800), var(--blue-600) 65%, var(--teal-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro__proposition {
+  font-size: clamp(var(--text-md), 2vh, var(--text-lg));
+  color: var(--ink-muted);
+  max-width: 46ch;
+  margin-top: var(--sp-3);
+  line-height: 1.5;
+}
+
+.intro__scenario {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--sp-3), 2vh, var(--sp-5)) var(--sp-6);
+  box-shadow: var(--shadow-sm);
+  max-width: 62ch;
+}
+
+.intro__org {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+  margin-bottom: var(--sp-2);
+}
+
+.intro__story {
+  font-size: var(--text-md);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.intro__path {
+  width: 100%;
+}
+
+.intro__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.intro__actions .playback {
+  align-items: flex-start;
+}
+
+.intro__how {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+  font-weight: 500;
+}
+
+/* ── 2. The journey ──────────────────────────────────────────────────────── */
+
+/*
+ * The simulation sits high and stays put. Centring the column would make the
+ * attack path drift up and down every time the card below it changed height —
+ * fine when the learner clicks through, unwatchable when the story plays itself.
+ */
+.journey {
+  justify-content: flex-start;
+  gap: clamp(var(--sp-3), 2.1vh, var(--sp-4));
+}
+
+/*
+ * The gap that sets the simulation below the header. It is a shrinkable spacer
+ * rather than padding on purpose: when a card runs long — an expanded "what
+ * this does not do", or a short window — this is the first thing to give way,
+ * so the screen keeps to one viewport instead of scrolling.
+ *
+ * Smaller than it was: the transport now sits under the story, and that height
+ * is better spent on the story than on the space above the layer chips.
+ */
+.journey::before {
+  content: '';
+  flex: 0 1 clamp(var(--sp-1), 3.2vh, 2.75rem);
+}
+
+.journey__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.journey__path {
+  flex-shrink: 0;
+}
+
+.journey__slot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Grows into spare space; never squashed — the spacer above gives way first. */
+  flex: 1 0 auto;
+}
+
+/* ── Playback ────────────────────────────────────────────────────────────── */
+
+/*
+ * The transport lives under the story, not over it. Up at the top it sat
+ * beside the attack path and read as part of the diagram; down here it reads
+ * as what moves the scenario on, which is what it is.
+ */
+.stage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: center;
+  width: 100%;
+  /* Never squeezed: the story card above gives way first. */
+  flex-shrink: 0;
+}
+
+.stage-controls .stage-line {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0;
+}
+
+.playback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+  /* The row has grown; on a narrow screen it wraps rather than overflowing. */
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* "Layer 2 of 5" — never an internal step count. It belongs with the layer
+   chips, which are the thing it is counting. */
+.journey__progress {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+/*
+ * One bar rather than six loose buttons: a quiet tray holds the transport
+ * together, and the pills keep the styling they have everywhere else.
+ */
+.playback__group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Stacked rather than overflowing once the row runs out of width. */
+@media (max-width: 560px) {
+  .playback__group {
+    border-radius: var(--radius-lg);
+  }
+}
+
+.playback__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* One height across the row, whether the button holds an icon or a word. */
+  min-height: 29px;
+  gap: 5px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.playback__btn:hover {
+  color: var(--blue-700);
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+}
+
+.playback__btn--icon {
+  padding: 4px 7px;
+}
+
+/* The chosen speed reads as a value, not as a word. */
+.playback__btn--rate {
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  justify-content: center;
+}
+
+.playback__btn--narration {
+  color: var(--blue-700);
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+}
+
+.playback__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.playback__btn:disabled:hover {
+  color: var(--ink-muted);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+/* How much of the current stage is left. A line, not a media player. */
+.stage-line {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--slate-100);
+  overflow: hidden;
+  margin-top: calc(var(--sp-2) * -1);
+  flex-shrink: 0;
+}
+
+.stage-line__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--teal-500));
+  transform-origin: left center;
+  animation: stage-run linear forwards;
+}
+
+.stage-line__fill--audio {
+  animation: none;
+}
+
+@keyframes stage-run {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/*
+ * With reduced motion the bar would be forced to complete instantly and imply
+ * the stage was over, so it is left out. Pause, Resume and the written stage
+ * are unaffected.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .stage-line__fill {
+    display: none;
+  }
+}
+
+/* Compact layer indicator — five words and a tick, nothing more. */
+.layer-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.layer-track__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px 3px 4px;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.layer-track__tick {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--slate-100);
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.layer-track__item--on {
+  color: var(--green-700);
+  border-color: var(--green-100);
+  background: var(--green-50);
+}
+
+.layer-track__item--on .layer-track__tick {
+  background: var(--green-600);
+  color: #fff;
+}
+
+.layer-track__item--new {
+  animation: layer-pop 520ms var(--ease);
+}
+
+@keyframes layer-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* A new layer being introduced. */
+.layer-card {
+  background: var(--surface);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(var(--sp-4), 2.6vh, var(--sp-5));
+  max-width: 66ch;
+  width: 100%;
+  animation: card-in 380ms var(--ease);
+  border-top: 3px solid var(--blue-500);
+}
+
+.layer-card__head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  margin-bottom: var(--sp-3);
+}
+
+.layer-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, var(--blue-600), var(--teal-500));
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.layer-card__tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+}
+
+.layer-card__title {
+  font-size: clamp(var(--text-lg), 2.5vh, var(--text-xl));
+  margin-top: 2px;
+}
+
+.layer-card__function {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.layer-card__text {
+  font-size: clamp(var(--text-base), 1.9vh, var(--text-md));
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.layer-card__more {
+  margin-top: var(--sp-3);
+  border-top: 1px dashed var(--border);
+  padding-top: var(--sp-2);
+}
+
+.layer-card__more > summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--blue-700);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+}
+
+.layer-card__more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.layer-card__more > summary::before {
+  content: '＋';
+  font-size: var(--text-xs);
+}
+
+.layer-card__more[open] > summary::before {
+  content: '−';
+}
+
+.layer-card__more-body {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-top: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.layer-card__limit {
+  color: var(--amber-700);
+}
+
+.narration,
+.outcome {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: clamp(var(--sp-4), 3vh, var(--sp-6));
+  max-width: 72ch;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.narration__stage,
+.outcome {
+  animation: card-in 380ms var(--ease);
+}
+
+/* "The attacker adapts." — the beat that makes the campaign legible. */
+.narration__adapt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber-700);
+  background: var(--amber-50);
+  border: 1px solid var(--amber-100);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  margin-bottom: var(--sp-3);
+  animation: adapt-in 460ms var(--ease);
+}
+
+/* Replay tag reads as a neutral action, not as the attacker adapting. */
+.narration__adapt--replay {
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+/* "The first attack no longer works." */
+.narration__win {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  color: var(--green-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.narration__win svg {
+  flex-shrink: 0;
+}
+
+@keyframes adapt-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.narration__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+
+.narration__time {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+}
+
+.narration__heading {
+  font-size: clamp(var(--text-lg), 2.6vh, var(--text-xl));
+}
+
+.narration__text {
+  font-size: clamp(var(--text-base), 2vh, var(--text-md));
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.narration__caveat {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--amber-50);
+  border: 1px solid var(--amber-100);
+  color: var(--amber-700);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.narration__caveat svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.narration__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+/* Outcome card */
+.outcome {
+  text-align: center;
+  max-width: 64ch;
+}
+
+.outcome__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  margin: 0 auto var(--sp-3);
+}
+
+.outcome--bad .outcome__icon {
+  background: var(--red-600);
+}
+.outcome--good .outcome__icon {
+  background: var(--green-600);
+}
+
+.outcome__title {
+  font-size: clamp(var(--text-xl), 3.2vh, var(--text-2xl));
+}
+
+.outcome--bad .outcome__title {
+  color: var(--red-700);
+}
+.outcome--good .outcome__title {
+  color: var(--green-700);
+}
+
+.outcome__lead {
+  font-size: var(--text-md);
+  color: var(--ink);
+  margin-top: var(--sp-2);
+  line-height: 1.5;
+}
+
+.outcome__support {
+  max-width: 48rem;
+  margin: var(--sp-2) auto 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.outcome__detail {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: var(--sp-2);
+  line-height: 1.6;
+}
+
+.outcome .narration__actions {
+  justify-content: center;
+}
+
+.outcome__caveat {
+  text-align: left;
+  margin-top: var(--sp-3);
+}
+
+/* ── 3. Why did it work? ─────────────────────────────────────────────────── */
+
+.why__title {
+  font-size: clamp(1.5rem, 3.4vh, 2.1rem);
+}
+
+.why__lead {
+  color: var(--ink-muted);
+  margin-top: var(--sp-2);
+  font-size: var(--text-md);
+}
+
+/*
+ * All four weaknesses, side by side: the point of the screen is that several
+ * of them lined up, which is not visible one card at a time. Explicit column
+ * counts rather than `auto-fit`, so the row is four across on a desktop
+ * whatever the label lengths do.
+ */
+.why__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 980px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .why__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .why__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * The cards arrive one at a time, and the resting state here is *visible*:
+ * only `--pending` hides a card, and only until its turn comes round. Written
+ * the other way about — hidden by default, revealed by something — a stalled
+ * timer or an animation that never runs leaves the learner staring at one
+ * weakness, which is exactly the fault this screen used to have.
+ */
+/*
+ * Whether a card is *visible* is decided by the class alone, with no transition
+ * on opacity: the moment its turn comes it is simply there. Only the small
+ * slide is animated, because a transition is a timeline and timelines stall —
+ * they do not advance in a background tab. A stalled slide leaves a readable
+ * card sitting 8px low, which is the worst this can do.
+ */
+.why__list > li {
+  display: flex;
+  transition: transform 360ms var(--ease);
+}
+
+.why__list > li.why__item--pending {
+  opacity: 0;
+  transform: translateY(8px);
+  /* Nothing to click while it is still on its way in. */
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why__list > li {
+    transition: none;
+  }
+
+  .why__list > li.why__item--pending {
+    transform: none;
+  }
+}
+
+/* Short enough that four of them read as a row rather than four panels. */
+.why__item {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.why__item:hover {
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The chosen one. Same size as the other three — only the colour changes. */
+.why__item--open {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  box-shadow: var(--shadow-sm);
+}
+
+.why__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.why__icon--weak {
+  background: var(--red-50);
+  color: var(--red-600);
+}
+
+.why__icon--partial {
+  background: var(--amber-50);
+  color: var(--amber-600);
+}
+
+.why__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.why__label {
+  display: block;
+  font-weight: 700;
+  color: var(--navy-800);
+  font-size: var(--text-base);
+}
+
+.why__explanation {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* The single detail area — only one weakness is ever open. */
+.why__detail {
+  width: 100%;
+  max-width: 980px;
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-5);
+  text-align: left;
+}
+
+.why__detail-empty {
+  font-size: var(--text-sm);
+  color: var(--ink-subtle);
+  text-align: center;
+}
+
+.why__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  width: 100%;
+  animation: card-in 320ms var(--ease);
+}
+
+.why__detail-grid dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--teal-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.why__detail-grid dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ── Summary ──────────────────────────────────────────────────────────── */
+
+/*
+ * A short before-and-after and one action. The title is given room to breathe
+ * away from the header; the rest of the rhythm stays tight.
+ */
+.results {
+  gap: clamp(var(--sp-2), 1.5vh, var(--sp-4));
+  padding-top: clamp(var(--sp-5), 3.6vh, var(--sp-7));
+  /* The room above the title is bought back from below, not from the header. */
+  padding-bottom: var(--sp-3);
+  /*
+   * Short enough to sit centred now that the layer-by-layer recap has moved
+   * into the knowledge check. `min-content` keeps that safe: the box grows to
+   * its content before centring can ever push the title off the top.
+   */
+  justify-content: center;
+  min-height: min-content;
+}
+
+.results__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.results__title {
+  font-size: clamp(1.3rem, 3vh, 1.8rem);
+  line-height: 1.25;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--sp-3);
+}
+
+.compare__panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-2) var(--sp-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.compare__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-2) 6px;
+}
+
+.compare__head h2 {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-subtle);
+}
+
+.compare__verdict {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+}
+
+.compare__verdict--bad {
+  background: var(--red-50);
+  border-color: var(--red-100);
+  color: var(--red-700);
+}
+
+.compare__verdict--good {
+  background: var(--green-50);
+  border-color: var(--green-100);
+  color: var(--green-700);
+}
+
+/* ── Final lesson ────────────────────────────────────────────────────────── */
+
+.final {
+  background: linear-gradient(140deg, var(--navy-800), var(--blue-700));
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--sp-3), 1.6vh, var(--sp-4)) var(--sp-5);
+  color: #fff;
+}
+
+.final__message {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  font-size: clamp(var(--text-base), 1.9vh, var(--text-md));
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.final__message svg {
+  color: #7fe3d6;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.final__support {
+  font-size: var(--text-sm);
+  color: #cfe0f2;
+  line-height: 1.55;
+  margin-top: var(--sp-2);
+  padding-left: calc(17px + var(--sp-3));
+}
+
+.final__model {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--sp-2);
+  padding-left: calc(17px + var(--sp-3));
+  font-size: var(--text-xs);
+}
+
+.final__stage {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+}
+
+.final__stage--shown {
+  color: var(--navy-800);
+  background: #7fe3d6;
+  border-color: #7fe3d6;
+}
+
+.final__arrow {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.final__note {
+  flex-basis: 100%;
+  color: #a9c4de;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.results__subhead {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: 3px;
+  max-width: 56ch;
+}
+
+/* ── Closing row ─────────────────────────────────────────────────────────── */
+
+.results__close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.results__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.results__done svg {
+  color: var(--green-600);
+}
+
+.results__actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .results__close {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .results__actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.compare__caption {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.5;
+  padding: var(--sp-2) var(--sp-2) 0;
+  border-top: 1px solid var(--border);
+  margin-top: var(--sp-2);
+}
+
+/* ── Stage visuals ───────────────────────────────────────────────────────── */
+
+/*
+ * The artwork carries what happened, so the words beside it can stay short.
+ * Nothing in here is interactive except Enlarge — the buttons drawn inside the
+ * illustrations belong to the picture, not to this application.
+ */
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+/*
+ * The frame hugs the artwork, so the tint is an edge and not a backdrop: its
+ * height comes from CSS, its width from the artwork's ratio (inline, from the
+ * scenario data).
+ *
+ * The ceiling is deliberately viewport-relative — the whole stage, path, words
+ * and picture, has to stay inside one screen.
+ */
+.figure__frame {
+  position: relative;
+  display: block;
+  height: min(calc(29vh + 24px), 430px);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+/* `contain` means a differently-shaped asset letterboxes rather than distorts. */
+.figure__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The picture is legible where it sits; opening it larger is an extra. */
+.figure__frame {
+  padding: 0;
+  cursor: zoom-in;
+  transition: border-color var(--transition);
+}
+
+.figure__frame:hover {
+  border-color: var(--border-strong);
+}
+
+.stage-badge,
+.figure__badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  background: var(--slate-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+}
+
+.figure__note {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* The wide stages carry their note beside the heading instead. */
+.stage-callout {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  max-width: 44ch;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius);
+  padding: 6px 11px;
+}
+
+.stage-callout svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--blue-600);
+}
+
+.stage-callout__title {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  white-space: nowrap;
+}
+
+.figure__note-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  margin-bottom: 2px;
+}
+
+/* A stage with a visual gets a wider card — the picture is doing the teaching. */
+.narration.has-media {
+  max-width: min(100%, 1000px);
+  /* Tighter than a words-only card: the height is wanted for the picture. */
+  padding: clamp(var(--sp-3), 2.1vh, var(--sp-5)) clamp(var(--sp-4), 3vh, var(--sp-6));
+}
+
+.narration.has-media .narration__text {
+  max-width: 82ch;
+}
+
+.narration.has-media:not(.has-media--side) .figure {
+  margin-top: var(--sp-3);
+}
+
+/*
+ * Shared visual-teaching card: the incident on the left, the commentary on the
+ * right. Roughly 57/43 — enough for a screenshot of an interface to be read
+ * where it sits, which is the whole point of showing one.
+ */
+.narration.has-media--side,
+.layer-card.has-media--side {
+  max-width: min(100%, 1032px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(var(--sp-3), 2vw, var(--sp-5));
+  align-items: center;
+}
+
+.narration.has-media--side {
+  padding: clamp(var(--sp-2), 1.4vh, var(--sp-3)) clamp(var(--sp-3), 1.9vh, var(--sp-4));
+  padding-bottom: var(--sp-1);
+}
+
+.narration.has-media--side .narration__stage,
+.layer-card.has-media--side .layer-card__body {
+  min-width: 0;
+  align-self: start;
+}
+
+.has-media--side .figure {
+  min-width: 0;
+  gap: var(--sp-1);
+}
+
+/*
+ * As large as the screen allows. The subtraction is the fixed furniture above
+ * and below a teaching card — header, footer, attack path, gaps, padding — so
+ * the picture takes whatever is genuinely left over and the card still fits a
+ * single viewport. The frame shrink-wraps it, so there is never a band of
+ * empty card either side of the artwork.
+ *
+ * The ceiling is what the column itself can show: past it the frame keeps
+ * growing taller while the artwork cannot get any wider, and the picture ends
+ * up floating in bands of empty frame. 440px is that point for the column
+ * width above — the same ceiling the layer cards already use.
+ *
+ * The subtraction includes the transport bar under the card: moving it below
+ * the story took its height out of the space the picture can have.
+ */
+.has-media--side .figure__frame {
+  height: min(calc(100vh - 392px), 440px);
+}
+
+/*
+ * A layer card carries more words than an attack beat — a title, a function,
+ * the teaching point, the expander and the action — so its picture has a lower
+ * ceiling. Both columns still have to fit the same single screen.
+ */
+.layer-card.has-media--side .figure__frame {
+  height: min(calc(100vh - 460px), 440px);
+}
+
+/* One teaching point, in the column of words. */
+.stage-point {
+  display: block;
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--blue-500);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--blue-50);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.stage-point__title {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+  margin-bottom: 2px;
+}
+
+/*
+ * The mirror of the illustrated stages: words first, visual second. The column
+ * widths swap with them, so the picture panel keeps the width it has
+ * everywhere else — only the side of the card it sits on changes.
+ */
+.narration.has-media--side.has-media--right {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+/* ── How this part of the exercise works ─────────────────────────────────── */
+
+.exercise__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/*
+ * Add a control → replay the attack → see what changes. Three words a piece:
+ * this is the shape of the loop, not an instruction to be read closely.
+ */
+.exercise__flow {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Three across the column of words, so the loop reads as one movement rather
+ * than a list. They share the width evenly and the labels wrap inside them —
+ * the row must not break, or the arrows stop meaning "and then".
+ */
+.exercise__step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--sp-2);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.exercise__step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--teal-600);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.exercise__step-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.exercise__arrow {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--ink-subtle);
+}
+
+/* Stacked on a narrow screen, so the arrows turn to point down the column. */
+@media (max-width: 620px) {
+  .exercise__flow {
+    flex-direction: column;
+  }
+
+  .exercise__step {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .exercise__arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+}
+
+/*
+ * The frame an illustration will occupy, before there is one. Everything the
+ * real panel has — width, height, border, radius, surface — with a quiet label
+ * where the picture goes, so the screen does not change shape when the artwork
+ * arrives.
+ */
+.figure__frame--empty {
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+
+.figure__frame--empty:hover {
+  border-color: var(--border);
+}
+
+.figure__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+/* ── Full-size view ──────────────────────────────────────────────────────── */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 31, 60, 0.72);
+  display: grid;
+  place-items: center;
+  padding: clamp(var(--sp-4), 4vh, var(--sp-6));
+  animation: fade-in 160ms ease-out;
+}
+
+.lightbox__inner {
+  position: relative;
+  max-width: min(1240px, 96vw);
+  line-height: 0;
+}
+
+.lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--navy-800);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.lightbox__close:hover {
+  color: var(--blue-700);
+  border-color: var(--blue-500);
+}
+
+/*
+ * Below the viewport-locked layout, both two-column compositions stack in
+ * reading order — words first, then the visual — and the hero stops being a
+ * bleed and becomes an ordinary rounded image.
+ */
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .intro__hero-image {
+    max-height: 36vh;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Stacked: the visual first, then what it means. */
+  .narration.has-media--side,
+  .narration.has-media--side.has-media--right,
+  .layer-card.has-media--side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /*
+   * Width-driven once stacked: the artwork's own ratio sets the height, so a
+   * full-width picture never sits in a tall frame with empty bands above and
+   * below it.
+   */
+  .figure__frame,
+  .has-media--side .figure__frame,
+  .layer-card.has-media--side .figure__frame {
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+  }
+}
+
+/* ── The knowledge check ─────────────────────────────────────────────────── */
+
+.quiz {
+  justify-content: flex-start;
+  gap: clamp(var(--sp-2), 1.8vh, var(--sp-4));
+}
+
+/* Same idea as the journey: set below the header, first to give way. */
+.quiz::before {
+  content: '';
+  flex: 0 1 clamp(0px, 2.4vh, var(--sp-4));
+}
+
+.quiz__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.quiz__title {
+  font-size: clamp(1.1rem, 2.6vh, 1.5rem);
+  line-height: 1.25;
+}
+
+.quiz__lead {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: 2px;
+  max-width: 56ch;
+}
+
+/* Five concepts, not ten questions. */
+.quiz__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.quiz__count {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.quiz__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.quiz__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--slate-100);
+  border: 1px solid var(--border-strong);
+  transition: all var(--transition);
+}
+
+.quiz__dot--current {
+  background: var(--blue-500);
+  border-color: var(--blue-500);
+}
+
+.quiz__dot--done {
+  background: var(--green-600);
+  border-color: var(--green-600);
+}
+
+.quiz__path {
+  flex-shrink: 0;
+}
+
+.quiz__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: clamp(var(--sp-3), 1.8vh, var(--sp-4)) clamp(var(--sp-4), 2vh, var(--sp-5));
+  width: 100%;
+  max-width: 82ch;
+  margin: 0 auto;
+}
+
+.quiz__situation {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.quiz__question {
+  font-size: clamp(var(--text-md), 2.1vh, var(--text-lg));
+  margin-top: 3px;
+}
+
+.quiz__question:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 4px;
+}
+
+.quiz__options {
+  display: grid;
+  gap: 7px;
+  margin-top: var(--sp-3);
+}
+
+.quiz__option {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  text-align: left;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px var(--sp-3);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    color var(--transition);
+}
+
+.quiz__option:hover {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.quiz__option-note {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+/*
+ * Reserved height so answering never makes the card jump, and the reply is
+ * always written out — the colour of the panel is never the only thing saying
+ * whether the answer was right.
+ */
+.quiz__feedback {
+  min-height: 54px;
+  margin-top: var(--sp-3);
+  display: flex;
+  align-items: center;
+}
+
+.quiz__reply {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  width: 100%;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  border: 1px solid;
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-3);
+  animation: card-in 240ms var(--ease);
+}
+
+.quiz__reply svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.quiz__reply--right {
+  background: var(--green-50);
+  border-color: var(--green-100);
+  color: var(--green-700);
+}
+
+.quiz__reply--wrong {
+  background: var(--amber-50);
+  border-color: var(--amber-100);
+  color: var(--amber-700);
+}
+
+.quiz__verdict {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--text-xs);
+  margin-right: 7px;
+}
+
+/* ── Completion ──────────────────────────────────────────────────────────── */
+
+.done {
+  justify-content: center;
+  gap: clamp(var(--sp-3), 2.2vh, var(--sp-5));
+  min-height: min-content;
+}
+
+.done__head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+.done__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, var(--navy-800), var(--blue-600) 70%, var(--teal-500));
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.done__title {
+  font-size: clamp(1.3rem, 3vh, 1.8rem);
+  line-height: 1.25;
+}
+
+.done__lead {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* Filter → Recognise → Protect → Detect → Limit. */
+.chain {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.chain__link {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal-500);
+  border-radius: var(--radius);
+  padding: var(--sp-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.chain__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--teal-50);
+  color: var(--teal-600);
+  margin-bottom: 4px;
+}
+
+.chain__word {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+}
+
+.chain__name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--navy-800);
+  line-height: 1.3;
+}
+
+.chain__arrow {
+  align-self: center;
+  color: var(--border-strong);
+  font-size: var(--text-md);
+  flex: 0 0 auto;
+}
+
+/* Refined summary checkpoint */
+.results {
+  justify-content: flex-start;
+  gap: clamp(var(--sp-2), 1.6vh, var(--sp-4));
+  padding-top: clamp(var(--sp-4), 2.8vh, var(--sp-6));
+  padding-bottom: var(--sp-3);
+}
+
+.results__head--summary {
+  justify-content: center;
+  text-align: center;
+}
+
+.results__eyebrow,
+.quiz__eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+  margin-bottom: 3px;
+}
+
+.results__head--summary .results__title {
+  font-size: clamp(1.65rem, 3.8vh, 2.25rem);
+}
+
+.results__head--summary .results__subhead {
+  max-width: 62ch;
+  margin: 5px auto 0;
+}
+
+.summary-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: clamp(var(--sp-3), 1.8vh, var(--sp-4));
+  box-shadow: var(--shadow);
+}
+
+.summary-card__visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: stretch;
+}
+
+.summary-outcome {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--sp-2);
+  border: 1px solid;
+  border-radius: var(--radius-lg);
+  padding: var(--sp-3);
+}
+
+.summary-outcome--bad {
+  background: linear-gradient(145deg, #fff 20%, var(--red-50));
+  border-color: var(--red-100);
+}
+
+.summary-outcome--good {
+  background: linear-gradient(145deg, #fff 20%, var(--green-50));
+  border-color: var(--green-100);
+}
+
+.summary-outcome__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.summary-outcome__head h2 {
+  font-size: clamp(var(--text-base), 2vh, var(--text-lg));
+  margin-top: 1px;
+}
+
+.summary-outcome__step {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.summary-outcome__art {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(195, 210, 227, 0.7);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.summary-outcome__art img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 24vh, 225px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.summary-outcome__caption {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.summary-card__change {
+  align-self: center;
+  justify-self: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(140deg, var(--blue-600), var(--teal-500));
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-lesson {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  color: var(--navy-700);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.summary-lesson__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: var(--blue-600);
+}
+
+/* Refined knowledge check */
+.quiz {
+  gap: clamp(var(--sp-2), 1.4vh, var(--sp-3));
+}
+
+.quiz::before {
+  flex-basis: 0;
+}
+
+.quiz__title {
+  font-size: clamp(1.35rem, 3vh, 1.75rem);
+}
+
+.quiz__progress {
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.quiz__nav {
+  display: flex;
+  gap: 6px;
+}
+
+.quiz__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid #cbd8e8;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #194777;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.quiz__nav-btn:hover:not(:disabled) {
+  border-color: #7aa7dc;
+  background: #edf5ff;
+  color: #075fb3;
+}
+
+.quiz__nav-btn:focus-visible {
+  outline: 3px solid rgba(33, 117, 209, 0.22);
+  outline-offset: 2px;
+}
+
+.quiz__nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.quiz__card {
+  max-width: 900px;
+  border-radius: var(--radius-xl);
+  padding: clamp(var(--sp-4), 2.2vh, var(--sp-5));
+  box-shadow: var(--shadow);
+}
+
+.quiz__card-head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.quiz__card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(140deg, var(--blue-600), var(--teal-500));
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz__step-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-700);
+}
+
+.quiz__situation {
+  margin-top: 2px;
+}
+
+.quiz__question {
+  font-size: clamp(var(--text-lg), 2.4vh, var(--text-xl));
+  margin-top: 5px;
+}
+
+.quiz__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: var(--sp-4);
+}
+
+.quiz__option {
+  min-height: 62px;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 10px var(--sp-3);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 39, 68, 0.04);
+}
+
+.quiz__option-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--blue-700);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+}
+
+.quiz__option-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.quiz__option:hover .quiz__option-key {
+  color: #fff;
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+.quiz__option-note {
+  white-space: normal;
+  font-weight: 600;
+}
+
+.quiz__feedback {
+  min-height: 72px;
+  margin-top: var(--sp-3);
+}
+
+.quiz__reply {
+  padding: var(--sp-3);
+}
+
+.quiz__reply--wrong {
+  color: var(--red-700);
+  background: var(--red-50);
+  border-color: var(--red-100);
+}
+
+.quiz__completion {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius);
+  color: var(--green-700);
+  background: var(--green-50);
+  animation: card-in 240ms var(--ease);
+}
+
+.quiz__completion-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--green-600);
+}
+
+.quiz__completion-copy strong {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.quiz__completion-copy p {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  margin-top: 1px;
+}
+
+/* Refined completion screen */
+.done {
+  justify-content: flex-start;
+  gap: clamp(var(--sp-3), 1.8vh, var(--sp-4));
+  padding-top: clamp(var(--sp-4), 3vh, var(--sp-6));
+  padding-bottom: var(--sp-3);
+}
+
+.done__head {
+  justify-content: center;
+  text-align: left;
+}
+
+.done__mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+
+.done__title {
+  font-size: clamp(1.55rem, 3.5vh, 2rem);
+}
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.chain__link {
+  position: relative;
+  min-width: 0;
+  padding: var(--sp-3);
+  border-top-width: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.chain__icon {
+  width: 30px;
+  height: 30px;
+}
+
+.chain__name {
+  min-height: 2.5em;
+}
+
+.chain__description {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.chain__link--filter {
+  border-color: #b9ddc7;
+  border-top-color: #4f9b68;
+  background: #f4fbf6;
+}
+
+.chain__link--filter .chain__icon,
+.chain__link--filter .chain__word {
+  color: #34794c;
+}
+
+.chain__link--filter .chain__icon {
+  background: #e2f3e7;
+}
+
+.chain__link--recognise {
+  border-color: #ecd5aa;
+  border-top-color: #cf8a2c;
+  background: #fffaf0;
+}
+
+.chain__link--recognise .chain__icon,
+.chain__link--recognise .chain__word {
+  color: #a96513;
+}
+
+.chain__link--recognise .chain__icon {
+  background: #fceccf;
+}
+
+.chain__link--protect {
+  border-color: #bfd5ee;
+  border-top-color: #397fc3;
+  background: #f5f9fe;
+}
+
+.chain__link--protect .chain__icon,
+.chain__link--protect .chain__word {
+  color: #2869a7;
+}
+
+.chain__link--protect .chain__icon {
+  background: #e4effb;
+}
+
+.chain__link--detect {
+  border-color: #d9c9ea;
+  border-top-color: #8664ad;
+  background: #faf7fd;
+}
+
+.chain__link--detect .chain__icon,
+.chain__link--detect .chain__word {
+  color: #704b9a;
+}
+
+.chain__link--detect .chain__icon {
+  background: #eee6f7;
+}
+
+.chain__link--limit {
+  border-color: #b8deda;
+  border-top-color: #348f87;
+  background: #f3fbfa;
+}
+
+.chain__link--limit .chain__icon,
+.chain__link--limit .chain__word {
+  color: #25776f;
+}
+
+.chain__link--limit .chain__icon {
+  background: #ddf2ef;
+}
+
+.final {
+  padding: var(--sp-4) var(--sp-5);
+  box-shadow: var(--shadow);
+}
+
+.final__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.final__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--navy-800);
+  background: #7fe3d6;
+}
+
+.final__heading h2 {
+  color: #fff;
+  font-size: var(--text-lg);
+}
+
+.final__heading p {
+  color: #dce9f6;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin-top: 3px;
+  max-width: 94ch;
+}
+
+.final__model {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.final__model-label {
+  font-weight: 700;
+  color: #dce9f6;
+}
+
+.final__model-flow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.final__arrow {
+  margin: 0 5px;
+}
+
+.final__model-note {
+  grid-column: 1 / -1;
+  color: #c8d9eb;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.final__model-note strong {
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .summary-outcome__art img {
+    object-fit: contain;
+  }
+
+  .summary-card__visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary-card__change {
+    transform: rotate(90deg);
+  }
+
+  .quiz__options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz__completion {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .quiz__completion .btn {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chain__link:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .final__model {
+    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .final__model-flow {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chain__link:last-child {
+    grid-column: auto;
+  }
+
+  .final__model-flow {
+    row-gap: 10px;
+  }
+}
+
+/* ── Scenario picker ─────────────────────────────────────────────────────── */
+
+.scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.scenario-item {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  align-items: flex-start;
+}
+
+.scenario-item--live {
+  background: var(--surface);
+  border-color: var(--blue-100);
+}
+
+.scenario-item__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--slate-100);
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
+.scenario-item--live .scenario-item__icon {
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+
+.scenario-item__name {
+  font-weight: 700;
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  font-size: var(--text-base);
+}
+
+.scenario-item__summary {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

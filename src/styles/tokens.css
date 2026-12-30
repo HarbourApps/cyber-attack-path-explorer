@@ -1,0 +1,138 @@
+/* ── Attack Path Explorer — design tokens ─────────────────────────────────────
+   A light, professional SaaS palette: navy typography, blue/teal accents, and
+   semantic state colours that are always paired with a text label or icon so
+   nothing depends on colour alone.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand / neutral */
+  --navy-900: #0a1f3c;
+  --navy-800: #0b2545;
+  --navy-700: #12345c;
+  --navy-600: #1c4a7d;
+  --ink: #0f2744;
+  --ink-muted: #4a6482;
+  --ink-subtle: #6b829c;
+
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f6fb;
+  --page-bg: #eef3f9;
+  --border: #dbe4ef;
+  --border-strong: #c3d2e3;
+
+  /* Accents */
+  --blue-50: #eaf2fe;
+  --blue-100: #d3e4fd;
+  --blue-500: #1f6fe0;
+  --blue-600: #1559bd;
+  --blue-700: #104593;
+  --teal-50: #e2f7f4;
+  --teal-500: #0d9488;
+  --teal-600: #0b7c72;
+
+  /* Semantic states */
+  --green-50: #e6f7ec;
+  --green-100: #c8ecd6;
+  --green-600: #12804a;
+  --green-700: #0d6339;
+
+  --amber-50: #fdf3e0;
+  --amber-100: #f9e3ba;
+  --amber-600: #a35c07;
+  --amber-700: #85490a;
+
+  --red-50: #fdecec;
+  --red-100: #f8d3d3;
+  --red-600: #c02626;
+  --red-700: #9a1c1c;
+
+  --slate-50: #f1f5fa;
+  --slate-100: #e4ebf3;
+  --slate-500: #5f7691;
+
+  /*
+   * Module 2 accent. Module 1 is the blue/teal "attack path" module; the
+   * incident module borrows the same neutrals but signs itself with indigo so
+   * the two read as siblings rather than as two different products.
+   */
+  --indigo-50: #eeecfb;
+  --indigo-100: #ddd8f6;
+  --indigo-500: #5b46c8;
+  --indigo-600: #4b39ab;
+  --indigo-700: #3a2c86;
+
+  /* Typography */
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 2.75rem;
+  --sp-8: 3.5rem;
+
+  /* Radii + shadows */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 39, 68, 0.06);
+  --shadow-sm: 0 1px 3px rgba(15, 39, 68, 0.08), 0 1px 2px rgba(15, 39, 68, 0.04);
+  --shadow: 0 4px 16px rgba(15, 39, 68, 0.08), 0 1px 3px rgba(15, 39, 68, 0.05);
+  --shadow-lg: 0 12px 32px rgba(15, 39, 68, 0.12), 0 2px 8px rgba(15, 39, 68, 0.06);
+
+  --ring: 0 0 0 3px rgba(31, 111, 224, 0.35);
+  --ease: cubic-bezier(0.32, 0.72, 0.32, 1);
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --max-width: 1080px;
+}
+
+/* State colour mapping used by nodes, pills and timeline entries. */
+:root {
+  --state-neutral-bg: var(--slate-50);
+  --state-neutral-border: var(--border);
+  --state-neutral-fg: var(--ink-muted);
+
+  --state-active-bg: var(--blue-50);
+  --state-active-border: var(--blue-500);
+  --state-active-fg: var(--blue-700);
+
+  --state-compromised-bg: var(--red-50);
+  --state-compromised-border: var(--red-600);
+  --state-compromised-fg: var(--red-700);
+
+  --state-blocked-bg: var(--green-50);
+  --state-blocked-border: var(--green-600);
+  --state-blocked-fg: var(--green-700);
+
+  --state-protected-bg: var(--green-50);
+  --state-protected-border: var(--green-600);
+  --state-protected-fg: var(--green-700);
+
+  --state-detected-bg: var(--amber-50);
+  --state-detected-border: var(--amber-600);
+  --state-detected-fg: var(--amber-700);
+
+  --state-not-reached-bg: var(--slate-50);
+  --state-not-reached-border: var(--border-strong);
+  --state-not-reached-fg: var(--ink-subtle);
+}
