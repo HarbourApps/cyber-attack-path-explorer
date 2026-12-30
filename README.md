@@ -1,5 +1,19 @@
 # Attack Path Explorer
 
+Developed by Harbour Apps — free, interactive
+cybersecurity education for everyone.
+
+**[Launch the live application](https://harbourapps.co.uk/cyber-attack-path-explorer/)**
+
+- Two interactive, narrated learning modules
+- 250 automated tests passing
+- React, TypeScript and Vite
+- No registration or external APIs required
+- Open source under the MIT licence
+
+Community contributions, educational feedback and
+suggestions for future scenarios are welcome.
+
 An interactive cyber-risk learning tool for **non-technical audiences** —
 employees, managers and small-business owners.
 
